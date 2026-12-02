@@ -3,48 +3,107 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>雀魂教练 · 本地 AI 作弊工具</title>
-<meta name="description" content="雀魂本地 AI 教练：Mortal-S42 魂天水平，一键启动，实时模式上线。不联网、本机推理，不用装证书、不用 MITM 代理。">
+<title>雀魂教练 · 雀魂本地 AI 教练（Mortal-S42）</title>
+<meta name="description" content="雀魂本地 AI 教练：复盘与实时两种模式，Mortal-S42 完整权重在本机 CPU 推理。不联网、不装证书、不改系统代理。界面支持中文 / English / 日本語 / 한국어，Windows 一键安装。">
+<meta name="theme-color" content="#0e1014">
+<link rel="canonical" href="https://fanpaisk.github.io/mjsoul-teacher/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="雀魂教练">
+<meta property="og:url" content="https://fanpaisk.github.io/mjsoul-teacher/">
+<meta property="og:title" content="雀魂教练 · 本地 AI 教练，四种语言">
+<meta property="og:description" content="读你的对局数据，在你切牌前给出答案。本机推理，不联网、不装证书、不改系统代理。">
+<meta property="og:image" content="https://fanpaisk.github.io/mjsoul-teacher/images/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="雀魂教练 · 本地 AI 教练">
+<meta name="twitter:description" content="复盘 / 实时两种模式，Mortal-S42 完整权重在本机 CPU 跑。不联网、不装证书。">
+<meta name="twitter:image" content="https://fanpaisk.github.io/mjsoul-teacher/images/social.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230e1014'/%3E%3Crect x='9' y='9' width='46' height='46' rx='6' fill='none' stroke='%23e2a86a' stroke-width='3'/%3E%3Ctext x='32' y='46' font-size='30' text-anchor='middle' fill='%23e2a86a' font-family='sans-serif'%3E雀%3C/text%3E%3C/svg%3E">
 <style>
-  :root{--bg:#0e1014;--fg:#eef0f5;--dim:#96a0b0;--acc:#e2a86a;--line:#242833;--warn:#f0c987}
+  :root{--bg:#0e1014;--fg:#eef0f5;--dim:#96a0b0;--acc:#e2a86a;--line:#242833;--warn:#f0c987;--ok:#7ddc9a;--bad:#e8837a}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
-  .wrap{max-width:1040px;margin:0 auto;padding:56px 24px}
-  h1{font-size:46px;line-height:1.15;margin:0 0 14px}
-  .lead{font-size:19px;color:var(--dim);margin:0 0 26px}
+  a{color:var(--acc)}
+  .wrap{max-width:1040px;margin:0 auto;padding:28px 24px 56px}
+  nav{display:flex;flex-wrap:wrap;gap:16px;align-items:center;font-size:14.5px;color:var(--dim);border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:40px}
+  nav b{color:var(--fg);font-size:15px;margin-right:auto}
+  h1{font-size:clamp(32px,6vw,46px);line-height:1.15;margin:0 0 14px}
+  .lead{font-size:19px;color:var(--dim);margin:0 0 22px}
   .blunt{font-size:18px;color:#f3d9b0;border-left:3px solid var(--acc);padding-left:14px;margin:0 0 26px}
+  .btnrow{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
   .btn{display:inline-block;background:var(--acc);color:#1a1208;font-weight:700;padding:14px 26px;border-radius:10px;text-decoration:none}
+  .badge{height:30px;vertical-align:middle}
   .meta{color:var(--dim);font-size:14px;margin-top:12px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:44px 0}
+  .langs{margin-top:26px;font-size:14.5px;color:var(--dim)}
+  .langs a{margin-right:2px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px;margin:44px 0}
   .card{border:1px solid var(--line);border-radius:12px;padding:20px;background:#12151b}
   .card b{display:block;margin-bottom:6px;color:var(--acc)}
   .card span{color:var(--dim);font-size:14.5px}
-  img{width:100%;border-radius:12px;border:1px solid var(--line)}
-  h2{font-size:22px;margin:44px 0 14px}
-  table{width:100%;border-collapse:collapse;font-size:14.5px}
-  td,th{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left}
+  h2{font-size:22px;margin:48px 0 14px}
+  .demo{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+  img.shot{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+  .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px}
+  td,th{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
   th{color:var(--dim);font-weight:500}
   .warn{border:1px solid #5c4a1c;background:#1c170c;color:var(--warn);border-radius:10px;padding:16px;font-size:14.5px;margin:36px 0}
-  footer{color:var(--dim);font-size:13px;margin-top:52px;border-top:1px solid var(--line);padding-top:18px}
-  a{color:var(--acc)}
+  .ok{color:var(--ok)} .bad{color:var(--bad)} .mid{color:var(--warn)}
+  details{border:1px solid var(--line);border-radius:10px;padding:12px 16px;background:#12151b;margin-bottom:10px}
+  details summary{cursor:pointer;font-weight:600;color:var(--fg)}
+  details p{margin:10px 0 2px;color:var(--dim);font-size:14.5px}
+  .upd{border-left:2px solid var(--line);padding-left:16px;margin:0 0 22px}
+  .upd h3{font-size:16px;margin:0 0 6px}
+  .upd .date{color:var(--dim);font-size:13.5px;font-weight:400;margin-left:8px}
+  .upd ul{margin:6px 0 0;padding-left:20px;color:var(--dim);font-size:14.5px}
+  footer{color:var(--dim);font-size:13px;margin-top:52px;border-top:1px solid var(--line);padding-top:18px;line-height:1.9}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <nav>
+    <b>雀魂教练</b>
+    <a href="https://github.com/fanpaisk/mjsoul-teacher">GitHub</a>
+    <a href="https://github.com/fanpaisk/mjsoul-teacher/releases/latest">下载</a>
+    <a href="https://github.com/fanpaisk/mjsoul-teacher/blob/main/CHANGELOG.md">更新记录</a>
+    <a href="https://github.com/fanpaisk/mjsoul-teacher/issues">反馈</a>
+  </nav>
+
   <h1>雀魂教练</h1>
   <p class="blunt">说清楚：这是作弊工具。</p>
   <p class="lead">它读你的对局数据，在你切牌前给出答案。开了实时模式，你摸牌它就说打哪张。<br>
   不掩饰。要不要用，你自己判断。</p>
-  <a class="btn" href="https://github.com/fanpaisk/mjsoul-teacher/releases/latest">下载 Windows 安装包 v1.1.0</a>
+
+  <div class="btnrow">
+    <a class="btn" href="https://github.com/fanpaisk/mjsoul-teacher/releases/latest">下载 Windows 安装包</a>
+    <a href="https://github.com/fanpaisk/mjsoul-teacher/releases/latest"><img class="badge" alt="最新版本" src="https://img.shields.io/github/v/release/fanpaisk/mjsoul-teacher?style=flat-square&color=2ea44f"></a>
+  </div>
   <p class="meta">152 MB · 免管理员 · Chrome/Edge + Tampermonkey · Windows 10/11</p>
+  <p class="langs">界面支持 <b>中文 / English / 日本語 / 한국어</b>，设置页可切换 ·
+    <a href="https://github.com/fanpaisk/mjsoul-teacher/blob/main/README.md">中文</a> ·
+    <a href="https://github.com/fanpaisk/mjsoul-teacher/blob/main/README.en.md">English</a> ·
+    <a href="https://github.com/fanpaisk/mjsoul-teacher/blob/main/README.ja.md">日本語</a> ·
+    <a href="https://github.com/fanpaisk/mjsoul-teacher/blob/main/README.ko.md">한국어</a>
+  </p>
 
   <div class="grid">
-    <div class="card"><b>实时模式</b><span>摸牌即建议，默认关闭，开了它会在你切牌前说话。</span></div>
-    <div class="card"><b>复盘模式</b><span>切完牌才给评价：这一手 AI 会怎么打、你打的排第几。</span></div>
-    <div class="card"><b>魂天水平</b><span>Mortal-S42 完整权重（192×40），不是精简版。每手几十毫秒，全在本机 CPU。</span></div>
+    <div class="card"><b>复盘模式（默认）</b><span>切完牌才给评价：这一手 AI 会怎么打、你打的排第几。不干扰你的决策。</span></div>
+    <div class="card"><b>实时模式（可选）</b><span>摸牌即建议。默认关闭，开启有三处警告。对局用，风险自负。</span></div>
+    <div class="card"><b>牌效是真家伙</b><span>Mortal-S42 完整权重（192×40），不是精简版。每手几十毫秒，全在本机 CPU。</span></div>
+    <div class="card"><b>装完就能用</b><span>不装 Python、不装证书、不改系统代理、不自带浏览器。一个安装包，四步向导。</span></div>
   </div>
 
-  <h2>为什么装这个而不是别的</h2>
+  <h2>长什么样</h2>
+  <video class="demo" src="images/main.webm" poster="images/main-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="复盘模式演示"></video>
+  <p class="meta">复盘模式：切完牌才说话</p>
+  <video class="demo" src="images/rt.webm" poster="images/rt-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="实时模式演示" style="margin-top:22px"></video>
+  <p class="meta">实时模式：摸牌即给建议（默认关闭）</p>
+  <video class="demo" src="images/clip.webm" poster="images/clip-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="面板单独片段" style="margin-top:22px"></video>
+  <p class="meta">托盘常驻：右键就是全部入口（启动/停止、向导、设置、日志）</p>
+
+  <h2>和自动打牌类工具的区别</h2>
+  <div class="tablewrap">
   <table>
     <tr><th></th><th>本项目</th><th>自动打牌类（如 MahjongCopilot）</th></tr>
     <tr><td>一键启动</td><td>安装包四步，托盘常驻</td><td>装 Python + Playwright + 浏览器</td></tr>
@@ -52,14 +111,53 @@
     <tr><td>MITM 证书</td><td>不装</td><td>要装并信任</td></tr>
     <tr><td>系统代理</td><td>不改</td><td>要改</td></tr>
     <tr><td>网络请求</td><td>只在本机 127.0.0.1</td><td>经过中间人代理</td></tr>
+    <tr><td>默认时机</td><td>切完牌才说话</td><td>逐步实时</td></tr>
   </table>
+  </div>
   <p class="meta">少了这几样，不等于安全——只是系统里少三个会出问题的地方。</p>
 
-  <h2>长什么样</h2>
-  <video src="images/rt.webm" poster="images/rt-poster.jpg" autoplay muted loop playsinline style="width:100%;border-radius:12px;border:1px solid #242833"></video>
-  <p class="meta">实时模式：摸牌即给建议</p>
-  <video src="images/main.webm" poster="images/main-poster.jpg" autoplay muted loop playsinline style="width:100%;border-radius:12px;border:1px solid #242833;margin-top:22px"></video>
-  <p class="meta">复盘模式：切完牌才说话</p>
+  <h2>能用在哪儿</h2>
+  <div class="tablewrap">
+  <table>
+    <tr><td>Windows 10 / 11</td><td class="ok">✅ 支持</td></tr>
+    <tr><td>Chrome / Edge + Tampermonkey</td><td class="ok">✅ 必须</td></tr>
+    <tr><td>国际中文服 <code>game.maj-soul.com</code></td><td class="ok">✅ 已验证</td></tr>
+    <tr><td>日服 <code>game.mahjongsoul.com</code></td><td class="ok">✅ 已验证</td></tr>
+    <tr><td>英文服 <code>mahjongsoul.game.yo-star.com</code></td><td class="mid">⚠ 脚本已覆盖，未实机验证</td></tr>
+    <tr><td>三麻（三人麻将）</td><td class="bad">❌ 只做四麻</td></tr>
+    <tr><td>手机 / 平板</td><td class="bad">❌ 模型要跑在电脑上</td></tr>
+    <tr><td>macOS / Linux</td><td class="bad">❌ 没有</td></tr>
+  </table>
+  </div>
+
+  <h2>最近更新</h2>
+  <div class="upd">
+    <h3>v1.2.1<span class="date">2026-11-24</span></h3>
+    <ul>
+      <li>F10 归位：面板拖到屏幕外、换显示器、改分辨率后，按一下回默认位置（Ctrl+Shift+F10 兜底）</li>
+      <li>托盘菜单跟着设置页的语言走：状态、启动/停止、向导、设置、日志、关于、退出</li>
+      <li>首次向导接通后才出现「点个 star」一行，不打扰没装上的人</li>
+    </ul>
+  </div>
+  <div class="upd">
+    <h3>v1.2.0<span class="date">2026-11-21</span></h3>
+    <ul>
+      <li>设置页、首次向导、悬浮面板、错误提示全部支持 中文 / English / 日本語 / 한국어</li>
+      <li>设置页顶部切换语言，<code>auto</code> 跟随浏览器</li>
+    </ul>
+  </div>
+  <p class="meta"><a href="https://github.com/fanpaisk/mjsoul-teacher/blob/main/CHANGELOG.md">完整更新记录</a></p>
+
+  <h2>常见问题</h2>
+  <details><summary>会被封号吗？</summary><p>我不承诺不会，也给不了任何保证。读对局数据本身就踩在《雀魂用户协议》边上。建议别在段位场用，要练就在友人场开个练习房。</p></details>
+  <details><summary>要装证书或改代理吗？</summary><p>不要。全程只连本机 <code>127.0.0.1</code>，不装 MITM 证书，不动系统代理。</p></details>
+  <details><summary>牌谱和数据会传出去吗？</summary><p>不会。推理全在你电脑上，牌谱不出本机，没有遥测。</p></details>
+  <details><summary>占多少空间？</summary><p>安装包 152 MB，装完约 640 MB（含自带的 Python 运行环境和模型权重）。</p></details>
+  <details><summary>怎么卸载干净？</summary><p>控制面板卸载程序。卸载不会删配置，配置在 <code>%APPDATA%\MahjongSoulCoach</code>，要彻底清掉就手动删这个文件夹。</p></details>
+  <details><summary>三麻能用吗？</summary><p>不能。Mortal 只有四麻模型，三麻局不适用。</p></details>
+  <details><summary>手机上能用吗？</summary><p>不能。手机雀魂是原生 App，脚本挂不上去，模型也跑不动；要算牌得用电脑。</p></details>
+  <details><summary>面板拖没了怎么办？</summary><p>按 <b>F10</b> 归位；如果 F10 被录屏软件占用，按 <b>Ctrl+Shift+F10</b>。点面板角标也能归位。</p></details>
+  <details><summary>实时模式怎么开？</summary><p>托盘右键 → 设置 → 「提醒时机」选实时。默认是复盘模式。</p></details>
 
   <div class="warn">
     <b>风险自负。</b>读对局数据这件事，本身就踩在《雀魂用户协议》的边上。我不承诺你不会被封，也给不了任何保证。<br>
@@ -68,8 +166,10 @@
 
   <footer>
     <a href="https://github.com/fanpaisk/mjsoul-teacher">GitHub</a> ·
+    <a href="https://github.com/fanpaisk/mjsoul-teacher/releases">全部版本</a> ·
     <a href="https://github.com/fanpaisk/mjsoul-teacher/issues">反馈</a> ·
-    Mortal-S42 · 本机推理 · 无遥测
+    <a href="https://github.com/fanpaisk/mjsoul-teacher/blob/main/CHANGELOG.md">更新记录</a><br>
+    Mortal-S42（Apache-2.0）· libriichi · PyTorch · 本机推理 · 无遥测
   </footer>
 </div>
 </body>
